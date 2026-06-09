@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-10 col-lg-8">
+        
+        <a href="{% url 'task_list' %}" class="btn btn-link text-muted text-decoration-none mb-3 p-0">
+            <i class="bi bi-arrow-left me-1"></i> Вернуться к списку задач
+        </a>
+
+        <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+            
+            <div class="card-header {% if task.completed %}bg-success-subtle border-success-subtle text-success{% else %}bg-warning-subtle border-warning-subtle text-warning-dark{% endif %} px-4 py-3 d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                    {% if task.completed %}
+                        <i class="bi bi-check-circle-fill fs-5"></i>
+                        <span class="fw-semibold">Задача успешно выполнена</span>
+                    {% else %}
+                        <i class="bi bi-clock-history fs-5"></i>
+                        <span class="fw-semibold">Задача находится в процессе</span>
+                    {% endif %}
+                </div>
+                
+                <a href="{% url 'toggle_task' task.id %}" class="btn btn-sm {% if task.completed %}btn-outline-success{% else %}btn-outline-warning{% endif %} rounded-pill px-3 fw-bold shadow-sm">
+                    {% if task.completed %}Переоткрыть{% else %}Завершить{% endif %}
+                </a>
+            </div>
+
+            <div class="card-body p-4 p-sm-5 bg-white">
+                
+                <h1 class="display-6 text-dark fw-bold mb-3">
+                    {{ task.title }}
+                </h1>
+
+                <div class="d-flex align-items-center text-muted mb-4 pb-3 border-bottom">
+                    <span class="me-3">
+                        <i class="bi bi-calendar3 me-1"></i> <strong>Создано:</strong> {{ task.created_at|date:"d.m.Y в H:i" }}
+                    </span>
+                </div>
+
+                <div class="task-description text-secondary fs-5 lh-base mb-4">
+                    <h5 class="text-dark fw-semibold mb-2"><i class="bi bi-justify-left me-2 text-primary"></i>Описание:</h5>
+                    {% if task.description %}
+                        <div class="p-3 bg-light rounded-3 border-start border-primary border-3">
+                            {{ task.description|linebreaks }}
+                        </div>
+                    {% else %}
+                        <p class="text-muted italic fst-italic">Описание к этой задаче отсутствует.</p>
+                    {% endif %}
+                </div>
+
+            </div>

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+        
+        <div class="card shadow border-danger rounded-3">
+            
+            <div class="card-header bg-danger text-white px-4 py-3">
+                <h3 class="h5 mb-0 d-flex align-items-center gap-2">
+                    <i class="bi bi-exclamation-triangle-fill"></i> Подтверждение удаления
+                </h3>
+            </div>
+
+            <div class="card-body p-4 text-center">
+                <p class="fs-5 text-dark mb-3">
+                    Вы уверены, что хотите безвозвратно удалить эту задачу?
+                </p>
+                
+                <div class="p-3 bg-light text-danger fw-bold rounded-3 border mb-4 text-truncate">
+                    <i class="bi bi-trash-fill me-1"></i> "{{ task.title }}"
+                </div>
+                
+                <p class="text-muted small">
+                    <i class="bi bi-info-circle me-1"></i> Это действие отменить невозможно. Данные будут стерты из базы.
+                </p>
+            </div>
+
+            <div class="card-footer bg-white p-3 border-0 d-flex gap-2">
+                <a href="{% url 'task_list' %}" class="btn btn-outline-secondary rounded-pill flex-grow-1 fw-bold">
+                    Нет, вернуться
+                </a>
+                
+                <form method="post" class="m-0 flex-grow-1">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger rounded-pill w-100 fw-bold shadow-sm">
+                        Да, удалить
+                    </button>
+                </form>
+            </div>
+
+        </div>
+        
+    </div>
+</div>
+{% endblock %}

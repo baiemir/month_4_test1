@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8 col-lg-6">
+        
+        <a href="{% url 'task_list' %}" class="btn btn-link text-muted text-decoration-none mb-3 p-0">
+            <i class="bi bi-arrow-left me-1"></i> Вернуться к списку
+        </a>
+
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-body p-4 p-sm-5">
+                
+                <h2 class="h4 text-dark fw-bold mb-4">
+                    <i class="bi bi-pencil-square text-primary me-2"></i>
+                    {% if form.instance.pk %}Редактировать задачу{% else %}Новая задача{% endif %}
+                </h2>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    {% for hidden_field in form.hidden_fields %}
+                        {{ hidden_field }}
+                    {% endfor %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger shadow-sm rounded-3" role="alert">
+                            {% for error in form.non_field_errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label for="{{ form.title.id_for_label }}" class="form-label fw-semibold text-secondary">
+                            Название задачи <span class="text-danger">*</span>
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0 text-muted">
+                                <i class="bi bi-type"></i>
+                            </span>
+                            <input type="text" 
+                                   name="{{ form.title.name }}" 
+                                   id="{{ form.title.id_for_label }}" 
+                                   class="form-control border-start-0 ps-0 {% if form.title.errors %}is-invalid{% endif %}" 
+                                   placeholder="Что нужно сделать?" 
+                                   value="{{ form.title.value|default:'' }}" 
+                                   required>
+                            
+                            {% if form.title.errors %}
+                                <div class="invalid-feedback">
+                                    {% for error in form.title.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.description.id_for_label }}" class="form-label fw-semibold text-secondary">Описание</label>
+                        <textarea name="{{ form.description.name }}" 
+                                  id="{{ form.description.id_for_label }}" 
+                                  class="form-control {% if form.description.errors %}is-invalid{% endif %}" 
+                                  rows="4" 
+                                  placeholder="Добавьте детали или заметки к задаче...">{{ form.description.value|default:'' }}</textarea>
+                        
+                        {% if form.description.errors %}
+                            <div class="invalid-feedback">
+                                {% for error in form.description.errors %}{{ error }}{% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    {% if form.instance.pk %}
+                        <div class="mb-4">
+                            <div class="form-check form-switch bg-light p-3 rounded-3 border">
+                                <input class="form-check-input ms-0 me-3" 
+                                       type="checkbox" 
+                                       name="{{ form.completed.name }}" 
+                                       id="{{ form.completed.id_for_label }}"
+                                       {% if form.completed.value %}checked{% endif %}>
+                                <label class="form-check-label fw-semibold text-dark" for="{{ form.completed.id_for_label }}">
+                                    Отметить как выполненную
+                                </label>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary rounded-pill py-2 shadow-sm fw-bold">
+                            <i class="bi bi-save me-2"></i> Сохранить задачу
+                        </button>
+                        <a href="{% url 'task_list' %}" class="btn btn-outline-secondary rounded-pill py-2 fw-bold">
+                            Отмена
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
